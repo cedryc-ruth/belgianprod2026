@@ -1,0 +1,32 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Fiche de catégorie{% endblock %}
+
+{% block stylesheets %}
+<style>
+h1 { color:purple; }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="example-wrapper">
+    <h1>Fiche de catégorie</h1>
+
+    <p>{{ category.name }}</p>
+
+    <form action="{{ path('app_category_edit',{'id': category.id }) }}" method="post">
+        <input type="hidden" name="_method" value="PUT">
+
+        <button>Modifier</button>
+    </form>
+
+    <form action="{{ path('app_category_delete',{'id': category.id }) }}" 
+        method="post"
+        onsubmit="return confirm('Etes-vous sûr de vouloir supprimer ?')">
+
+        <input type="hidden" name="_method" value="DELETE">
+
+        <button>Supprimer</button>
+    </form>
+</div>
+{% endblock %}
