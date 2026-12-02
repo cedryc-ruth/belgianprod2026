@@ -3,6 +3,10 @@
 {% block title %}Actor index{% endblock %}
 
 {% block body %}
+    {% for message in app.flashes('success') %}
+        {{ message }}
+    {% endfor %}
+
     <h1>Actor index</h1>
 
     <table class="table">

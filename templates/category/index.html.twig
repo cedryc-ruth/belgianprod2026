@@ -14,7 +14,7 @@ h1 { color:purple; }
 
     <ul>
     {% for categorie in categories %}
-        <li>{{ categorie }}</li>
+        <li><a href="{{ path('app_category_show', { 'id': categorie.id }) }}">{{ categorie }}</a></li>
     {% endfor %}
     </ul>
 

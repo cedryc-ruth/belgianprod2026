@@ -8,6 +8,9 @@
     <table class="table">
         <tbody>
             <tr>
+                <td rowspan="6">
+                    <img src="{{ asset('images/actors/' ~ actor.picture) }}" alt="{{ actor.firstname }} {{ actor.lastname }}" width="150">
+                </td>
                 <th>Id</th>
                 <td>{{ actor.id }}</td>
             </tr>
@@ -26,6 +29,16 @@
             <tr>
                 <th>Gender</th>
                 <td>{{ actor.gender }}</td>
+            </tr>
+            <tr>
+                <th>Movies</th>
+                <td>
+                    <ul>
+                    {% for movie in actor.movies %}
+                        <li><a href="{{ path('app_movie_show', {'id':movie.id}) }}">{{ movie.title }}</a></li>
+                    {% endfor %}
+                    </ul>
+                </td>
             </tr>
         </tbody>
     </table>

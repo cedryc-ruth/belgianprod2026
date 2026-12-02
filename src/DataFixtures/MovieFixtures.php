@@ -28,6 +28,7 @@ class MovieFixtures extends Fixture implements DependentFixtureInterface
                     ],
                 ],
                 "category" => "science-fiction",
+                "poster" => "blade_runner.jpg",
             ],
             [
                 "title" => "The drama",
@@ -43,6 +44,7 @@ class MovieFixtures extends Fixture implements DependentFixtureInterface
                     ],
                 ],
                 "category" => "drame",
+                "poster" => "the_drama.jpg",
             ],
             [
                 "title" => "Hope",
@@ -58,6 +60,7 @@ class MovieFixtures extends Fixture implements DependentFixtureInterface
                     ],
                 ],
                 "category" => "action",
+                "poster" => "hope.jpg",
             ],
         ];
         
@@ -76,6 +79,8 @@ class MovieFixtures extends Fixture implements DependentFixtureInterface
             //Récupérer la catégorie
             $category = $this->getReference($row["category"], Category::class);
             $movie->setCategory($category);
+
+            $movie->setPoster($row["poster"]);
 
             $manager->persist($movie);
         }

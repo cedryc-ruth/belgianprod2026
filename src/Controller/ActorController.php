@@ -59,6 +59,8 @@ final class ActorController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
 
+            $this->addFlash('success', 'Modification réussie.');
+
             return $this->redirectToRoute('app_actor_index', [], Response::HTTP_SEE_OTHER);
         }
 

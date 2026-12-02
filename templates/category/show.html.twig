@@ -12,7 +12,32 @@ h1 { color:purple; }
 <div class="example-wrapper">
     <h1>Fiche de catégorie</h1>
 
-    <p>{{ category.name }}</p>
+    <p>{{ category.name|title }}</p>
+
+    <table>
+        <caption>Films de la catégorie <em>{{ category.name }}</em></caption>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titre</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for movie in category.movies %}
+            <tr>
+                <td>{{ movie.id }}</td>
+                <td><a href="{{ path('app_movie_show', { 'id': movie.id }) }}">{{ movie.title }}</a></td>
+                <td>{{ movie.description|slice(0,12) }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3">Total : {{ category.movies|length }} films</td>
+            </tr>
+        </tfoot>
+    </table>
 
     <form action="{{ path('app_category_edit',{'id': category.id }) }}" method="post">
         <input type="hidden" name="_method" value="PUT">
@@ -28,5 +53,7 @@ h1 { color:purple; }
 
         <button>Supprimer</button>
     </form>
+
+    <p><a href="{{ path('app_category') }}">Retour à la liste</a></p>
 </div>
 {% endblock %}
