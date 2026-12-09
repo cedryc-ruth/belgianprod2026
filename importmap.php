@@ -25,4 +25,20 @@ return [
     '@hotwired/turbo' => [
         'version' => '8.0.23',
     ],
+    'bootstrap/dist/js/bootstrap.min.js' => [
+        'version' => '5.3.9',
+    ],
+    '@popperjs/core' => [
+        'version' => '2.11.8',
+    ],
+    'bootstrap/dist/css/bootstrap.min.css' => [
+        'version' => '5.3.9',
+        'type' => 'css',
+    ],
+    'jquery' => [
+        'version' => '4.1.0',
+    ],
+    'browser' => [
+        'version' => '0.2.6',
+    ],
 ];
