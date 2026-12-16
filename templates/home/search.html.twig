@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}BelgianProd{% endblock %}
+
+{% block body %}
+						<!-- Films -->
+                        <article id="movies" class="panel">
+                            <header>
+                                <h2>Nos films</h2>
+                            </header>
+                            <p>
+                                Découvrez notre catalogue de films.
+                            </p>
+
+                            <form id="frmSearch" action="{{ path('app_search') }}" method="get">
+                                <div>
+                                    <label for="keyword">Mot-clé:</label>
+                                    <input type="search" name="keyword" id="keyword">
+                                </div>
+                                <button>Rechercher</button>
+                            </form>
+
+                            <section>
+                                <div class="row">
+                                {% for movie in movies %}                                    
+                                    <div class="col-4 col-6-medium col-12-small">
+                                        <a href="#" class="image fit"><img src="{{ asset('/images/movies/' ~ movie.poster) }}" alt="{{ movie.title }}"></a>
+                                    </div>
+                                {% endfor %}
+                                </div>
+                            </section>
+                        </article>
+{% endblock %}

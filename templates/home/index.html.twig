@@ -23,6 +23,15 @@
                             <p>
                                 Découvrez notre catalogue de films.
                             </p>
+
+                            <form id="frmSearch" action="{{ path('app_search') }}" method="get">
+                                <div>
+                                    <label for="keyword">Mot-clé:</label>
+                                    <input type="search" name="keyword" id="keyword">
+                                </div>
+                                <button>Rechercher</button>
+                            </form>
+
                             <section>
                                 <div class="row">
                                 {% for movie in movies %}                                    

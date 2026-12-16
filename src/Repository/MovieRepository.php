@@ -16,6 +16,22 @@ class MovieRepository extends ServiceEntityRepository
         parent::__construct($registry, Movie::class);
     }
 
+   public function findAllTitleContains(string $keyword): array
+   {
+        $conn = $this->getEntityManager()->getConnection();
+
+        $sql = '
+            SELECT * FROM movies m
+            WHERE m.title LIKE :keyword
+            ORDER BY m.title ASC
+            ';
+
+        $resultSet = $conn->executeQuery($sql, ['keyword' => "%".$keyword."%"]);
+
+        // returns an array of arrays (i.e. a raw data set)
+        return $resultSet->fetchAllAssociative();
+   }
+
 //    /**
 //     * @return Movie[] Returns an array of Movie objects
 //     */
