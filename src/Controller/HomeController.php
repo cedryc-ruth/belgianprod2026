@@ -28,7 +28,11 @@ final class HomeController extends AbstractController
     {      //dd($request->request->get('keyword')); en POST
         $keyword = $request->query->get('keyword'); //en GET
 
-        $movies = $movieRepository->findAllTitleContains($keyword);
+        if(!empty($keyword)) {
+            $movies = $movieRepository->findAllTitleContains($keyword);
+        } else {
+            $movies = $movieRepository->findAll();
+        }
 
         //dd($movies);
 
